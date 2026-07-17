@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "app.icemoon/automation-studio",
+  "description": "Control real, physical iPhones from Claude: screen reading, human-like touch (Bezier-curve swipes, real keyboard), app navigation, batching, and scheduling — on stock iOS, no jailbreak. Ships with the Icemoon app for macOS.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/OWNER/icemoon-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://icemoon.app/mcp"
+}

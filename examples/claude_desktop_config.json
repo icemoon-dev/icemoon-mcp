@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "automation-studio": {
+      "command": "/Applications/AutomationStudio.app/Contents/Resources/mcp_python/bin/python3",
+      "args": ["/Applications/AutomationStudio.app/Contents/Resources/mcp_server.py"],
+      "env": {
+        "DASHBOARD_URL": "http://127.0.0.1:8088",
+        "PYTHONPATH": "/Applications/AutomationStudio.app/Contents/Resources/mcp_libs"
+      }
+    }
+  }
+}
