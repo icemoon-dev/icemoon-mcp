@@ -1,5 +1,5 @@
 {
-  "name": "@icemoon/mcp",
+  "name": "icemoon-mcp",
   "version": "1.0.0",
   "description": "MCP server for controlling real, physical iPhones with AI — no jailbreak. Launcher for the Icemoon macOS app.",
   "keywords": [
@@ -40,8 +40,5 @@
   ],
   "cpu": [
     "arm64"
-  ],
-  "publishConfig": {
-    "access": "public"
-  }
+  ]
 }

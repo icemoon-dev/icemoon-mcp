@@ -84,7 +84,7 @@ if (!found) {
     ...candidates().map((p) => "  " + p),
     "",
     "If the app lives somewhere else, point ICEMOON_APP at the bundle:",
-    "  ICEMOON_APP=/path/to/AutomationStudio.app npx -y @icemoon/mcp",
+    "  ICEMOON_APP=/path/to/AutomationStudio.app npx -y icemoon-mcp",
   ]);
 }
 

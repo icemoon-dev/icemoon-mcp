@@ -20,7 +20,7 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@icemoon/mcp",
+      "identifier": "icemoon-mcp",
       "version": "1.0.0",
       "transport": {
         "type": "stdio"

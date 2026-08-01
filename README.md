@@ -42,14 +42,14 @@ Ask something like:
 
 ## Via npm (any MCP client)
 
-`@icemoon/mcp` is a tiny launcher: it finds the installed Icemoon app and hands stdio to the server bundled inside it. No Python to install, no paths to look up.
+`icemoon-mcp` is a tiny launcher: it finds the installed Icemoon app and hands stdio to the server bundled inside it. No Python to install, no paths to look up.
 
 ```json
 {
   "mcpServers": {
     "icemoon": {
       "command": "npx",
-      "args": ["-y", "@icemoon/mcp"]
+      "args": ["-y", "icemoon-mcp"]
     }
   }
 }
