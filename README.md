@@ -124,6 +124,12 @@ Notes:
 
 **Which plans include it?** Farm and Scale — see [pricing](https://icemoon.app/#pricing).
 
+## Related
+
+- [**icemoon-dev/icemoon**](https://github.com/icemoon-dev/icemoon) — the main project: documentation, issue tracker, release notes
+- [`icemoon-mcp` on npm](https://www.npmjs.com/package/icemoon-mcp)
+- [icemoon.app](https://icemoon.app) — the product
+
 ---
 
 *Icemoon — automate real iPhones with human-like touch, from your Mac, no jailbreak.*
