@@ -40,9 +40,31 @@ Ask something like:
 
 > *Open Settings on my iPhone, turn on Do Not Disturb, and verify it stuck.*
 
+## Via npm (any MCP client)
+
+`@icemoon/mcp` is a tiny launcher: it finds the installed Icemoon app and hands stdio to the server bundled inside it. No Python to install, no paths to look up.
+
+```json
+{
+  "mcpServers": {
+    "icemoon": {
+      "command": "npx",
+      "args": ["-y", "@icemoon/mcp"]
+    }
+  }
+}
+```
+
+The launcher itself is MIT-licensed and has zero dependencies — [read it](bin/icemoon-mcp.mjs), it is about a hundred lines. It does nothing on its own: the Icemoon app must be installed and licensed, otherwise it prints where to get it and exits.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `ICEMOON_APP` | `/Applications/AutomationStudio.app` | Path to the app bundle, if installed elsewhere |
+| `ICEMOON_DASHBOARD_URL` | `http://127.0.0.1:8088` | Where the running Icemoon app listens |
+
 ## Manual configuration (Claude Code, Cursor, other MCP clients)
 
-The one-click installer targets Claude Desktop. Any other MCP client can run the same server — point it at the bundle's runtime and script:
+If you would rather not go through npm, any MCP client can run the bundled server directly — point it at the bundle's runtime and script:
 
 ```json
 {

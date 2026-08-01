@@ -1,12 +1,44 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.icemoon/automation-studio",
+  "title": "Icemoon — control a real iPhone with AI",
   "description": "Control real, physical iPhones from Claude: screen reading, human-like touch (Bezier-curve swipes, real keyboard), app navigation, batching, and scheduling — on stock iOS, no jailbreak. Ships with the Icemoon app for macOS.",
   "status": "active",
+  "version": "1.0.0",
+  "websiteUrl": "https://icemoon.app/mcp",
   "repository": {
-    "url": "https://github.com/OWNER/icemoon-mcp",
+    "url": "https://github.com/icemoon-dev/icemoon-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
-  "websiteUrl": "https://icemoon.app/mcp"
+  "icons": [
+    {
+      "src": "https://icemoon.app/assets/favicon-192.png",
+      "sizes": ["192x192"],
+      "mimeType": "image/png"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@icemoon/mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ICEMOON_APP",
+          "description": "Path to AutomationStudio.app if it is not in /Applications. The Icemoon macOS app must be installed and licensed — get it at https://icemoon.app",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "ICEMOON_DASHBOARD_URL",
+          "description": "Where the running Icemoon app listens locally. Defaults to http://127.0.0.1:8088",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
 }
