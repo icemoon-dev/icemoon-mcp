@@ -1,6 +1,7 @@
 {
   "name": "icemoon-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "mcpName": "app.icemoon/automation-studio",
   "description": "MCP server for controlling real, physical iPhones with AI — no jailbreak. Launcher for the Icemoon macOS app.",
   "keywords": [
     "mcp",

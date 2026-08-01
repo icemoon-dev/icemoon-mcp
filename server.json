@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.icemoon/automation-studio",
   "title": "Icemoon — control a real iPhone with AI",
-  "description": "Control real, physical iPhones from Claude: screen reading, human-like touch (Bezier-curve swipes, real keyboard), app navigation, batching, and scheduling — on stock iOS, no jailbreak. Ships with the Icemoon app for macOS.",
+  "description": "Control real, physical iPhones with AI: screen reading, human-like touch, no jailbreak.",
   "status": "active",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://icemoon.app/mcp",
   "repository": {
     "url": "https://github.com/icemoon-dev/icemoon-mcp",
@@ -13,7 +13,9 @@
   "icons": [
     {
       "src": "https://icemoon.app/assets/favicon-192.png",
-      "sizes": ["192x192"],
+      "sizes": [
+        "192x192"
+      ],
       "mimeType": "image/png"
     }
   ],
@@ -21,7 +23,7 @@
     {
       "registryType": "npm",
       "identifier": "icemoon-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       },
