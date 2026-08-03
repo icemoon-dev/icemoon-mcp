@@ -25,6 +25,7 @@ Results come back as JSON strings with an `ok`/`error` shape, so the AI always k
 | `get_nav_map` | `(app)` | The whole navigation graph of a mapped app: screens, transitions, gestures. |
 | `get_element_at_position` | `(x, y, port=0)` | What is under this point right now. |
 | `find_by_id` | `(identifier, port=0)` | Locate an element by accessibility identifier or label. |
+| `find_by_label` | `(text="", match="contains", type="", pick="last", port=0)` | Locate an element by visible label and/or type, picking one by position. For screens where the accessible name embeds dynamic text (a product title, a timestamp), match the short stable part and pick the 1st/3rd/last match top-to-bottom. `match` is `contains` \| `prefix` \| `exact` \| `regex`. |
 | `screenshot_save` | `(port=0)` | Save a screenshot to disk and return its path. |
 
 ## Touch & input
@@ -35,6 +36,7 @@ All gestures are synthesized human-like: unique Bezier curves per swipe, natural
 |---|---|---|
 | `tap` | `(x, y, wait_for="", port=0)` | Tap a point; optionally block until a given screen fingerprint appears (`wait_for`) instead of sleeping. |
 | `tap_by_id` | `(identifier, wait_for="", port=0)` | Find an element by id/label and tap it — resilient to layout shifts. |
+| `tap_by_label` | `(text="", match="contains", type="", pick="last", wait_for="", port=0)` | The label counterpart of `tap_by_id`: find by visible label and/or type, pick by position, tap in one call. Handy on web and dynamic screens — `tap_by_label("Save for later", match="prefix", type="Button", pick="last")` taps the bottom-most match. |
 | `tap_relative` | `(rel_x, rel_y, wait_for="", port=0)` | Tap by screen fraction (0.0–1.0) — device-size independent. |
 | `double_tap` | `(x, y, port=0)` | Double tap. |
 | `touch_hold` | `(x, y, duration=1.0, port=0)` | Long press. |
@@ -95,3 +97,4 @@ All gestures are synthesized human-like: unique Bezier curves per swipe, natural
 | Tool | Signature | Description |
 |---|---|---|
 | `http_request` | `(url, method="GET", content_type="application/json", headers=None, body="", port=0)` | Fetch external data mid-task. URLs are validated and private-network targets are blocked (SSRF-safe). |
+| `get_2fa_code` | `(account="default", secret="")` | Generate a TOTP code for a sign-in flow. Register an account once by passing its base32 `secret`; later calls need only `account`. The code can also be interpolated into `smart_type` text as `{{2fa:<account>}}`. Secrets stay in the running server and are masked in the audit log. |
