@@ -1,0 +1,287 @@
+{
+  "manifest_version": "0.3",
+  "name": "icemoon-mcp",
+  "display_name": "Icemoon — control a real iPhone with AI",
+  "version": "1.0.1",
+  "description": "Control real, physical iPhones with AI — screen reading, human-like touch, and multi-device control on stock iOS, no jailbreak.",
+  "long_description": "Icemoon exposes physical iPhones to your AI client through a local server that runs on your Mac alongside the Icemoon app. Devices attach over USB on stock iOS — no jailbreak, no simulator.\n\nThe AI reads the screen as structured UI elements rather than pixels, navigates by screen name instead of raw coordinates, and batches whole action sequences into one round-trip. Gestures are synthesized as unique Bezier curves with natural timing rather than straight-line drags, and typing goes through the real iOS keyboard. Connections are pooled per device, so one agent can drive several iPhones in parallel or target a specific one per call.\n\nThis bundle contains only the launcher: it locates the installed Icemoon app and hands stdio to the server inside it. **The Icemoon app must be installed and activated**, and the MCP server is part of the Farm plan and higher. Get it at https://icemoon.app",
+  "author": {
+    "name": "Icemoon",
+    "email": "hello@icemoon.app",
+    "url": "https://icemoon.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/icemoon-dev/icemoon-mcp.git"
+  },
+  "homepage": "https://icemoon.app/mcp",
+  "documentation": "https://github.com/icemoon-dev/icemoon-mcp/blob/main/docs/tools.md",
+  "support": "https://github.com/icemoon-dev/icemoon-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "ICEMOON_APP": "${user_config.icemoon_app}",
+        "ICEMOON_DASHBOARD_URL": "${user_config.dashboard_url}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "connect_device",
+      "description": "Connect to a device by its server port and make it the ACTIVE device. Other pooled connections stay alive — switching devices is instant. Use list_devices to see available ports. Example: connect_device(port=8080)"
+    },
+    {
+      "name": "delete_scheduled_task",
+      "description": "Delete a scheduled calendar task by its id (from list_scheduled_tasks)."
+    },
+    {
+      "name": "device_status",
+      "description": "Connection status: active device + all pooled connections."
+    },
+    {
+      "name": "disconnect_device",
+      "description": "Disconnect a pooled device connection. port=0 disconnects the active one."
+    },
+    {
+      "name": "double_tap",
+      "description": "Double-tap at coordinates (x, y)."
+    },
+    {
+      "name": "find_by_id",
+      "description": "Fast element lookup by accessibility identifier. Returns element frame and info if found, or success=false if not. Use this to verify which screen you're on (~50ms vs ~500ms for full tree)."
+    },
+    {
+      "name": "find_by_label",
+      "description": "Find an on-screen element by TYPE and/or LABEL and pick one by VISUAL position. Either criterion alone works: type='Link' with no text → every link, and pick chooses which one (e.g."
+    },
+    {
+      "name": "foreach_elements",
+      "description": "Loop over UI elements that share an ID pattern and act on each one — the reliable way to repeat a per-item flow without scripting each item."
+    },
+    {
+      "name": "get_2fa_code",
+      "description": "Get a TOTP 2FA code. On the first call pass `secret` (base32) to register the account. Subsequent calls need only `account`. The code is also returned as `{{2fa:<account>}}` for use in smart_type regex substitution."
+    },
+    {
+      "name": "get_app_list",
+      "description": "Get list of installed apps on the device. Optionally filter by name/bundleId substring."
+    },
+    {
+      "name": "get_element_at_position",
+      "description": "Get the UI element at a specific screen position. Returns element details (type, label, frame, identifier)."
+    },
+    {
+      "name": "get_metrics",
+      "description": "Get performance metrics for all tools: call count, error rate, avg/max latency."
+    },
+    {
+      "name": "get_nav_map",
+      "description": "Get the full navigation map for an app. Returns all screens, elements, flows. Use this to look up element coordinates, fingerprint IDs, and available flows."
+    },
+    {
+      "name": "get_screen_info",
+      "description": "Get connected device screen size and server stats."
+    },
+    {
+      "name": "get_screen_map",
+      "description": "Get detailed info for a specific screen: elements with rel coords, fingerprints, actions. Returns all elements with their accessibility IDs and relative coordinates for tapping."
+    },
+    {
+      "name": "get_visible_elements",
+      "description": "THIS IS YOUR EYES. Call this to see what's on the screen. Returns all visible UI elements with label, type, frame, identifier."
+    },
+    {
+      "name": "http_request",
+      "description": "Send an HTTP request from the device server."
+    },
+    {
+      "name": "identify_screen",
+      "description": "Detect which screen is currently displayed by checking fingerprints from the nav map. Uses a single element-tree read, so cost does not grow with the number of screens."
+    },
+    {
+      "name": "keyboard_dismiss",
+      "description": "Dismiss the on-screen keyboard."
+    },
+    {
+      "name": "kill_app",
+      "description": "Close/terminate an app by name or bundle ID."
+    },
+    {
+      "name": "list_devices",
+      "description": "List all currently running iOS devices with their ports. Shows which devices are available and which are already connected (pooled). If only one device is running, it will be auto-connected on first use."
+    },
+    {
+      "name": "list_saved_scripts",
+      "description": "List automations saved to the library (available to schedule). Returns each script's name and step count. These are created from the Automation Studio UI via Save → To library."
+    },
+    {
+      "name": "list_scheduled_tasks",
+      "description": "List all calendar tasks: name, script, target device, time, recurrence and status (pending/running/done/error/missed). Use to see what automations are scheduled and their outcomes."
+    },
+    {
+      "name": "lock_device",
+      "description": "Lock the device screen."
+    },
+    {
+      "name": "navigate_to",
+      "description": "Navigate from current screen to target screen using the nav map graph."
+    },
+    {
+      "name": "open_app",
+      "description": "Open an app by name (e.g. 'Safari') or bundle ID (e.g. 'com.apple.mobilesafari'). Names are resolved automatically."
+    },
+    {
+      "name": "pasteboard_get",
+      "description": "Get the device clipboard content."
+    },
+    {
+      "name": "pasteboard_set",
+      "description": "Set the device clipboard content."
+    },
+    {
+      "name": "pinch",
+      "description": "Pinch gesture at coordinates. scale < 1.0 = zoom out, scale > 1.0 = zoom in."
+    },
+    {
+      "name": "plan_add_step",
+      "description": "Append a new step to the plan (when you discover extra work mid-task)."
+    },
+    {
+      "name": "plan_create",
+      "description": "Create an execution plan BEFORE starting a multi-step task (3+ steps). Think ahead: break the task into concrete steps, then mark progress with plan_update_step as you go. The user sees the plan live in the dashboard."
+    },
+    {
+      "name": "plan_get",
+      "description": "Get the current plan and progress. plan_id defaults to the active plan. Call this after a long break or context loss to recall what you were doing and what remains."
+    },
+    {
+      "name": "plan_update_step",
+      "description": "Update a plan step as you make progress."
+    },
+    {
+      "name": "press_button",
+      "description": "Press a system button. Options: home, volumeUp, volumeDown."
+    },
+    {
+      "name": "run_batch",
+      "description": "Execute a SEQUENCE of actions on the device in ONE round-trip. Use this instead of separate tool calls whenever you already know the next 2+ steps and don't need to READ the screen between them (e.g."
+    },
+    {
+      "name": "schedule_task",
+      "description": "Schedule a saved automation to run on a device at a given time. The task runs on the device's Automation Studio page, which must be open and connected at the scheduled time."
+    },
+    {
+      "name": "screenshot_save",
+      "description": "Save a screenshot PNG to the user's Desktop (for the user to view later). WARNING: This does NOT let you see the screen. You CANNOT view images. To understand what is on screen, use get_visible_elements instead."
+    },
+    {
+      "name": "scroll",
+      "description": "Scroll the screen at the given coordinates."
+    },
+    {
+      "name": "set_action_recording",
+      "description": "Turn Action Container recording on/off on the device dashboard page."
+    },
+    {
+      "name": "set_location",
+      "description": "Set simulated GPS location on the device."
+    },
+    {
+      "name": "sleep_delay",
+      "description": "Wait for the specified number of milliseconds before continuing. Useful between actions to let the device settle."
+    },
+    {
+      "name": "smart_type",
+      "description": "Type text using coordinate-based keyboard input (supports Russian & English). Uses visual keyboard detection — more reliable but slower than type_text."
+    },
+    {
+      "name": "swipe",
+      "description": "Swipe from one point to another (absolute coords, natural Bezier curve)."
+    },
+    {
+      "name": "swipe_relative",
+      "description": "Swipe using relative coordinates (0.0-1.0). Works on ANY iPhone model. ALWAYS use the coords from the screen's actions dict (from identify_screen/navigate_to)."
+    },
+    {
+      "name": "tap",
+      "description": "Tap on the screen at coordinates (x, y). Coordinates are in screen points (e.g. 375x812 for iPhone)."
+    },
+    {
+      "name": "tap_by_id",
+      "description": "Find element by accessibility ID and tap its center in one call. Faster than get_visible_elements + manual coordinate calculation + tap. Returns the element info and tap coordinates used."
+    },
+    {
+      "name": "tap_by_label",
+      "description": "Find an element by TYPE and/or LABEL + positional pick, then tap it in one call. Type alone is a valid criterion: tap_by_label(type='Link', pick='3') taps the 3rd link on screen (top-to-bottom)."
+    },
+    {
+      "name": "tap_relative",
+      "description": "Tap at relative coordinates (0.0-1.0). Automatically converts to absolute coords using device screen size. Works on ANY iPhone model. Example: tap_relative(0.5, 0.93) taps center of tab bar on all devices."
+    },
+    {
+      "name": "touch_hold",
+      "description": "Long press (touch and hold) at coordinates (x, y)."
+    },
+    {
+      "name": "type_text",
+      "description": "Type text into the currently focused input field."
+    },
+    {
+      "name": "unlock_device",
+      "description": "Unlock the device screen."
+    },
+    {
+      "name": "video_record",
+      "description": "Start or stop video recording."
+    },
+    {
+      "name": "wait_for_screen",
+      "description": "Wait until a screen appears by polling its fingerprint ID. Returns immediately when found — no need for sleep_delay + find_by_id. Use after any action that triggers a screen transition."
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "ios",
+    "iphone",
+    "automation",
+    "device-farm",
+    "mobile",
+    "ui-automation",
+    "device-control"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://icemoon.app/privacy"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "icemoon_app": {
+      "type": "directory",
+      "title": "Icemoon app location",
+      "description": "Change this only if AutomationStudio.app is not in /Applications or ~/Applications.",
+      "required": false,
+      "default": "/Applications/AutomationStudio.app"
+    },
+    "dashboard_url": {
+      "type": "string",
+      "title": "Icemoon dashboard URL",
+      "description": "Change this only if the Icemoon app listens somewhere other than the default port.",
+      "required": false,
+      "default": "http://127.0.0.1:8088"
+    }
+  }
+}
