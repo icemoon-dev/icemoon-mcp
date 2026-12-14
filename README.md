@@ -22,25 +22,35 @@
 - **Touches like a hand, not a script** — every swipe follows a unique Bezier curve, taps carry natural timing jitter, typing goes through the real iOS keyboard.
 - **Plans in the open** — for multi-step tasks the AI creates a plan you watch progress live on the Icemoon dashboard.
 - **Drives a fleet** — connections are pooled; the AI switches between connected iPhones instantly or targets a specific device per call.
-- **Runs locally** — the MCP server and the devices live on your Mac. Nothing goes to Icemoon's servers.
+- **Runs on your Mac** — the MCP server connects to the Icemoon app locally. Your chosen AI client may receive screen content.
 
 ## Requirements
 
-- macOS 13+ on Apple Silicon (M1 or newer)
-- [Icemoon](https://icemoon.app) installed and activated — the MCP server is included in the **Farm** and **Scale** plans
-- One or more iPhones connected over USB (stock iOS, no jailbreak — [setup guide](https://icemoon.app/install))
+- macOS 13.5 or later, compatible Xcode and an Apple ID. Choose the [Icemoon build for your Mac](https://icemoon.app/install#step-3). Separate compatibility test builds are available for Apple silicon and Intel.
+- An active [Icemoon subscription](https://icemoon.app/#pricing). Solo, Farm, Pro and Scale all include the AI copilot and MCP server.
+- An iPhone running iOS 16 or later and a USB data cable. [Check supported models](https://icemoon.app/devices).
 
 ## Quick start (Claude Desktop)
 
-1. Install Icemoon and connect an iPhone — [step-by-step guide](https://icemoon.app/install).
-2. In the Icemoon app, open **AI Copilot → Install to Claude Desktop**. The app registers the server (named `automation-studio`) in `~/Library/Application Support/Claude/claude_desktop_config.json` automatically, with its bundled Python runtime — nothing to install by hand.
-3. Restart Claude Desktop. The device tools are now available in every chat.
+1. [Connect Claude to a real iPhone](https://icemoon.app/mcp?utm_source=github_mcp&utm_medium=referral&utm_campaign=iphone_lab_30d&utm_content=readme_connect). Start with one unlocked test iPhone and check that it appears in Icemoon.
+2. In the Icemoon dashboard, select **Install MCP**. If your version shows **AI Copilot**, open it and choose **Install to Claude Desktop**.
+3. Restart Claude Desktop.
 
-Ask something like:
+### Try Calculator on one iPhone
 
-> *Open Settings on my iPhone, turn on Do Not Disturb, and verify it stuck.*
+Make sure Calculator is installed. Send these requests to Claude one at a time.
 
-## Via npm (any MCP client)
+1. List the connected iPhones. If there is exactly one, open Calculator on it. Otherwise, stop and ask me which phone to use.
+2. On that iPhone, clear the display and calculate 2 + 3. Leave Calculator open.
+3. Read the number on the display. If you cannot read it, tell me where the check failed.
+
+Look for **5** on the iPhone and compare it with Claude’s answer. If no device appears, [check the USB connection and phone settings](https://icemoon.app/install#step-6). If several phones appear, select the test phone before continuing.
+
+[See the example on the website](https://icemoon.app/mcp#first-test)
+
+## Connect via npm on Apple silicon
+
+Version 1.0.1 of the npm launcher targets macOS on Apple silicon (darwin/arm64). The Icemoon app has a separate Intel compatibility test build. That build does not change the npm package’s architecture requirement.
 
 `icemoon-mcp` is a tiny launcher: it finds the installed Icemoon app and hands stdio to the server bundled inside it. No Python to install, no paths to look up.
 
@@ -114,7 +124,7 @@ Notes:
 - The server binds locally and talks only to the Icemoon dashboard on `127.0.0.1`; devices are attached over USB.
 - Every tool call is written to a local audit log (sensitive parameters masked).
 - `http_request` validates URLs and blocks private-network targets.
-- Screen content reaches only the MCP client you connect (e.g. Claude), only while it's working for you.
+- The connected AI client may process screen content. Check its privacy settings and use a test device without personal information.
 
 ## FAQ
 
@@ -124,7 +134,7 @@ Notes:
 
 **Android?** No, iOS only. That focus is where the human-like input and no-jailbreak setup come from.
 
-**Which plans include it?** Farm and Scale — see [pricing](https://icemoon.app/#pricing).
+**Which plans include it?** Solo, Farm, Pro and Scale all include the AI copilot and MCP server. There is currently no free trial. [Compare plans](https://icemoon.app/#pricing).
 
 ## Related
 

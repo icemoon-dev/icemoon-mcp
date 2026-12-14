@@ -1,7 +1,6 @@
 # Installing the Icemoon MCP server
 
-This file is for an AI agent setting the server up on a user's machine. It is
-short on purpose: there is nothing to build and nothing to compile.
+Use this guide for the optional npm launcher on Apple silicon. For Claude Desktop, you can also [install the integration in Icemoon](https://icemoon.app/mcp#connect) and restart Claude Desktop. Choose one connection method to avoid duplicate entries.
 
 ## What you are installing
 
@@ -9,18 +8,17 @@ short on purpose: there is nothing to build and nothing to compile.
 the Icemoon macOS app together with its own Python runtime. The launcher finds
 that app and hands stdio over to it.
 
-So the install is: **check the prerequisites, write one config block, restart the
-client.** If you find yourself installing Python, cloning a repository, or
-running a build step, stop — you are on the wrong path.
+Once the app and iPhone are set up, check the prerequisites below, add the configuration and restart the client.
 
 ## Check the prerequisites first
 
 Do these checks *before* writing any config. If one fails, tell the user what is
 missing and stop; none of them are things you can fix by installing a package.
 
-1. **macOS on Apple Silicon.** `uname -sm` must print `Darwin arm64`. The server
-   drives iPhones through Apple's toolchain and does not run on Linux or
-   Windows, or under an x86 emulation layer.
+1. **Check the npm launcher requirements.** Version 1.0.1 declares macOS
+   on Apple silicon (darwin/arm64). The app requires macOS 13.5 or later.
+   An Intel compatibility test build of Icemoon is available separately.
+   Do not assume the npm launcher works on Intel.
 
 2. **The Icemoon app is installed.** Check `/Applications/AutomationStudio.app`
    and `~/Applications/AutomationStudio.app`. If it is somewhere else, note the
@@ -30,11 +28,9 @@ missing and stop; none of them are things you can fix by installing a package.
 3. **The app is running and licensed.** The server talks to the app's local
    dashboard. `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8088/`
    should answer `200`. If it does not, ask the user to launch Icemoon and
-   activate their licence. The AI copilot is part of the Farm plan and higher —
-   on a lower plan every tool call returns `upgrade_required`, which is a
-   licensing answer, not a bug for you to debug.
+   activate their licence. Solo, Farm, Pro and Scale all include MCP.
 
-4. **An iPhone is connected.** Stock iOS, over USB, set up per
+4. **An iPhone is connected.** Use iOS 16 or later, USB and compatible Xcode per
    <https://icemoon.app/install>. Without a device the server starts fine but
    `list_devices` returns an empty list.
 
@@ -66,13 +62,9 @@ authentication and takes no credentials.
 
 ## Verify
 
-Restart the MCP client, then call `list_devices`. A working install returns the
-connected iPhones and their ports. If the list is empty but the call succeeded,
-the server is installed correctly and no device is attached — say so rather than
-reconfiguring anything.
+Restart the MCP client and call `list_devices`. If the call succeeds but the list is empty, check whether the iPhone is unlocked, connected over USB and visible on the Icemoon dashboard. See [device setup](https://icemoon.app/install#step-6).
 
-From there, `connect_device(port)` selects a device and `identify_screen()` or
-`open_app()` establishes where you are.
+If several phones appear, ask which one to use. For a first check, follow the [Calculator example](https://icemoon.app/mcp#first-test) on one test phone.
 
 ## If it fails
 
@@ -83,13 +75,14 @@ before changing anything — it names the cause:
   configuration.
 - **"Could not find the Icemoon app"** — prerequisite 2. The message lists the
   paths it searched. Either the app is not installed, or set `ICEMOON_APP`.
-- **Tool calls return `upgrade_required`** — prerequisite 3. The install is
-  fine; the user's plan does not include the AI copilot.
+- **Tool calls return `upgrade_required`** — check activation, app version and the
+  specific tool's requirements. All four plans include MCP. Contact support
+  if the message persists for an included feature.
 - **Tool calls return `license_unavailable`** — the app is not running. Ask the
   user to launch it.
 
 ## What this server does not need
 
-No Python install, no `pip`, no Xcode, no jailbreak, no simulator, no build step,
-no API keys, no cloud account. If a setup instruction you are considering
-involves any of those, it is not part of installing Icemoon.
+The launcher uses the server bundled with Icemoon. It does not need a
+separate Python installation or a build step. The initial iPhone setup
+requires a compatible Xcode installation and an Apple ID.
